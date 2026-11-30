@@ -4,10 +4,9 @@ Aluno: Manoel Neto
 Repositorio dbt (GitHub):
   https://github.com/m4cneto/ae_certification_2026
 
-Video da apresentacao:
-  https://
+Video da apresentacao (YouTube, nao listado):
+  https://youtu.be/4fl5-GJLCW8
 
-Dashboard publicado (se houver):
-  https://
+Dashboard: Power BI Desktop, arquivo dashboard-adventure-works.pbix neste ZIP.
 
 Todos os links acima estao com acesso publico.
