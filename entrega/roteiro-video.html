@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Roteiro do Vídeo</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  :root { --ink:#1b1f27; --muted:#5b6474; --accent:#2e3fb8; --soft:#eef0fb; --say:#fff8ec; --sayb:#9a5b00; --do:#eef7f5; --dob:#0f766e; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); font:13.5pt/1.5 "Segoe UI", Arial, sans-serif; }
+  h1 { font-size:22pt; margin:0 0 4px; color:var(--accent); }
+  h2 { font-size:15.5pt; margin:22px 0 8px; padding:6px 10px; background:var(--accent); color:#fff; border-radius:5px; page-break-after:avoid; }
+  h2 small { font-weight:400; opacity:.85; margin-left:8px; font-size:12pt; }
+  .sub { color:var(--muted); margin:0 0 14px; }
+  table { border-collapse:collapse; width:100%; font-size:12pt; margin:6px 0 4px; }
+  th, td { border:1px solid #d0d5dd; padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); }
+  .tela { font-size:12pt; color:var(--muted); margin:4px 0; }
+  .tela b { color:var(--ink); }
+  .do { background:var(--do); border-left:5px solid var(--dob); padding:7px 12px; margin:8px 0; border-radius:4px; }
+  .do::before { content:"FAÇA"; display:block; font-size:9.5pt; font-weight:700; color:var(--dob); letter-spacing:.08em; }
+  .say { background:var(--say); border-left:5px solid var(--sayb); padding:7px 12px; margin:8px 0; border-radius:4px; font-size:14.5pt; }
+  .say::before { content:"FALE"; display:block; font-size:9.5pt; font-weight:700; color:var(--sayb); letter-spacing:.08em; }
+  code { font-family:Consolas, monospace; background:#f2f4f7; padding:1px 5px; border-radius:3px; font-size:12.5pt; }
+  .cmd { font-family:Consolas, monospace; font-size:14pt; background:#1b1f27; color:#fff; padding:6px 12px; border-radius:4px; display:inline-block; margin:2px 0; }
+  .bloco { page-break-inside:avoid; }
+  ul { margin:4px 0; padding-left:22px; }
+  li { margin-bottom:3px; }
+</style>
+</head>
+<body>
+
+<h1>Roteiro do Vídeo</h1>
+<p class="sub">Adventure Works, Analytics Engineer Certification 2026. Duração alvo: 4 a 5 minutos (máximo 5). Só tela e voz.</p>
+
+<h2>Antes de gravar: deixe tudo aberto</h2>
+<table>
+  <tr><th>#</th><th>O que abrir</th><th>Onde / como</th></tr>
+  <tr><td>1</td><td>Slides</td><td><code>docs\apresentacao.pdf</code>, na página 2</td></tr>
+  <tr><td>2</td><td>Modelo conceitual</td><td><code>modelagem\modelo-conceitual.pdf</code></td></tr>
+  <tr><td>3</td><td>VS Code com 4 abas</td><td><code>scripts\carregar_dados.py</code>, <code>analise\eda.ipynb</code>, <code>dbt\models\intermediate\int_order_items.sql</code>, <code>dbt\models\marts\fct_sales.sql</code></td></tr>
+  <tr><td>4</td><td>Terminal no VS Code (Ctrl+')</td><td>Cole e dê Enter antes de gravar:<br>
+    <code>cd C:\Users\manoel.neto_indicium\Documents\AE-Certification-2026\ae-project-certification\dbt</code><br>
+    <code>$env:DBT_PROFILES_DIR = $PWD</code><br>
+    <code>cls</code></td></tr>
+  <tr><td>5</td><td>Power BI</td><td><code>bi\dashboard-adventure-works.pbix</code>, aberto na página do relatório, todos os filtros em "Todos"</td></tr>
+  <tr><td>6</td><td>Gravador</td><td>Win+Shift+R (Ferramenta de Captura) ou OBS, tela inteira, microfone do headset ligado</td></tr>
+</table>
+<p class="tela">Dica: feche notificações (Teams, e-mail). Pode gravar em partes; se errar, pare e refaça só aquele bloco.</p>
+
+<h2>O que a avaliação exige ver no vídeo</h2>
+<table>
+  <tr><th>Exigência do PDF</th><th>Bloco</th></tr>
+  <tr><td>Objetivo do projeto e resultado esperado</td><td>1</td></tr>
+  <tr><td>Dimensões e relação com o fato</td><td>3 e 7</td></tr>
+  <tr><td><code>dbt run</code> com todos os modelos em sucesso</td><td>4</td></tr>
+  <tr><td><code>dbt test --select source:*</code> passando</td><td>5</td></tr>
+  <tr><td><code>dbt test</code> passando + apresentação dos testes</td><td>5</td></tr>
+  <tr><td>Tabela fato, joins e por que cada métrica existe</td><td>6</td></tr>
+  <tr><td>Modelagem dentro do Power BI</td><td>7</td></tr>
+  <tr><td>Dashboard: filtros, visuais e possibilidades de análise</td><td>8</td></tr>
+</table>
+
+<div class="bloco">
+<h2>1. Objetivo <small>0:00 a 0:25</small></h2>
+<p class="tela">Tela: <b>apresentacao.pdf</b>, página 2.</p>
+<div class="say">"Olá, sou o Manoel. A Adventure Works quer usar dados para decidir na área comercial, mas hoje cada pergunta vira um pedido de SQL. Construí o caminho completo: dos dados crus até um dashboard, com testes que garantem que os números batem com a auditoria."</div>
+</div>
+
+<div class="bloco">
+<h2>2. Dados e EL <small>0:25 a 0:55</small></h2>
+<p class="tela">Tela: VS Code, aba <b>carregar_dados.py</b>, depois aba <b>eda.ipynb</b> na seção 1 (Volumetria).</p>
+<div class="do">Mostre o script por 5 segundos. Troque para o notebook e role até a tabela da seção 1.</div>
+<div class="say">"Os dados vêm do repositório da Indicium, no schema adventure_works. Este script faz a carga das 14 tabelas que o projeto usa para o warehouse. Na análise exploratória, a base tem 31 mil pedidos, 121 mil itens e 19 mil clientes, de maio de 2011 a junho de 2014."</div>
+</div>
+
+<div class="bloco">
+<h2>3. Modelo dimensional <small>0:55 a 1:35</small></h2>
+<p class="tela">Tela: <b>modelo-conceitual.pdf</b>.</p>
+<div class="do">Passe o mouse pelo fato no centro e depois pelas dimensões em volta.</div>
+<div class="say">"No centro, a tabela fato fct_sales, com uma linha por item de pedido. Em volta, sete dimensões: data, produto, cliente, geografia, cartão, status e motivo da venda. Embaixo de cada uma está a tabela de origem. Como um pedido pode ter vários motivos, o motivo fica numa tabela ponte, para não duplicar a receita."</div>
+</div>
+
+<div class="bloco">
+<h2>4. dbt run <small>1:35 a 2:00</small></h2>
+<p class="tela">Tela: <b>terminal</b> do VS Code.</p>
+<div class="do">Digite e dê Enter: <span class="cmd">dbt run</span><br>Espere aparecer <code>Done. PASS=25</code>.</div>
+<div class="say">"O dbt organiza a transformação em três camadas: staging, que padroniza a origem; intermediate, que faz os joins; e marts, com as dimensões e o fato. Os 25 modelos rodaram com sucesso."</div>
+</div>
+
+<div class="bloco">
+<h2>5. Testes <small>2:00 a 2:45</small></h2>
+<div class="do">Digite: <span class="cmd">dbt test --select source:*</span><br>Espere <code>PASS=37</code>.</div>
+<div class="say">"Primeiro os testes na fonte: chaves únicas, não nulas e relacionamentos entre as tabelas cruas. Os 37 passam."</div>
+<div class="do">Digite: <span class="cmd">dbt test</span><br>Espere <code>PASS=94</code>. Role um pouco para cima e aponte a linha <code>assert_vendas_brutas_2011 ... PASS</code>.</div>
+<div class="say">"Agora todos os testes do projeto: 94, incluindo chave primária de cada dimensão e do fato, integridade entre fato e dimensões e testes de qualidade. O mais importante é este: o CEO pediu que as vendas brutas de 2011 batessem com 12.646.112,16, o número da auditoria. Este teste confere isso a cada execução, e passa."</div>
+</div>
+
+<div class="bloco">
+<h2>6. A tabela fato <small>2:45 a 3:15</small></h2>
+<p class="tela">Tela: VS Code, aba <b>int_order_items.sql</b>, depois <b>fct_sales.sql</b>.</p>
+<div class="do">Mostre os dois joins no int_order_items. Depois troque para o fct_sales e passe o mouse pelas métricas.</div>
+<div class="say">"Aqui o item do pedido é ligado ao cabeçalho, para trazer data, cliente, cartão, endereço e status, e à flag de promoção. Valores do cabeçalho, como frete e imposto, ficaram de fora, porque se repetiriam em cada item. No fato ficam as chaves das dimensões e as métricas: quantidade, preço, receita bruta, desconto e receita líquida. Separei bruta e desconto para calcular o ticket médio como o enunciado pede."</div>
+</div>
+
+<div class="bloco">
+<h2>7. Modelo no Power BI <small>3:15 a 3:35</small></h2>
+<p class="tela">Tela: <b>Power BI</b>, ícone de <b>Exibição de modelo</b> na barra da esquerda.</p>
+<div class="do">Mostre o diagrama. Clique na tabela <code>_Medidas</code> e em uma medida, para aparecer a descrição no painel Propriedades.</div>
+<div class="say">"No Power BI, o mesmo modelo estrela: o fato ligado a cada dimensão por chave, e o motivo da venda pela tabela ponte. As medidas DAX ficam nesta tabela, cada uma com a descrição documentada."</div>
+</div>
+
+<div class="bloco">
+<h2>8. Dashboard <small>3:35 a 4:40</small></h2>
+<p class="tela">Tela: Power BI, ícone de <b>Exibição de relatório</b>.</p>
+<div class="say">"Em cima, os indicadores principais: receita líquida, pedidos, unidades e ticket médio. O gráfico de linha mostra receita e pedidos por mês. A matriz detalha pedidos, unidades e receita por produto. Embaixo: os 10 maiores clientes, as 5 maiores cidades, com Toronto na frente, o ticket médio por produto e os produtos mais vendidos em promoção, liderados pela Water Bottle."</div>
+<div class="do">No filtro <b>País</b>, escolha <b>Canada</b>. Mostre que todos os visuais mudaram. Volte para "Todos".</div>
+<div class="say">"Todos os filtros do topo valem para a página inteira: ano, categoria, cartão, motivo da venda, status e país."</div>
+<div class="do">No filtro <b>Motivo da Venda</b>, escolha <b>On Promotion</b>. Aponte o Ticket Médio. Volte para "Todos".</div>
+<div class="say">"E o principal achado: pedidos em promoção são 11% dos pedidos, mas só cerca de 6% da receita, com metade do ticket médio. A recomendação para a área comercial é medir o retorno das promoções antes de ampliar a verba."</div>
+</div>
+
+<div class="bloco">
+<h2>9. Fechamento <small>4:40 a 4:55</small></h2>
+<div class="say">"Com essa base testada, o próximo passo é trazer CRM e web analytics para o mesmo modelo. Obrigado."</div>
+<div class="do">Pare a gravação.</div>
+</div>
+
+<h2>Depois de gravar</h2>
+<ul>
+  <li>Assista e confira se durou entre 3 e 5 minutos.</li>
+  <li>YouTube: Criar &gt; Enviar vídeo. Visibilidade: <b>Não listado</b>.</li>
+  <li>Abra o link numa aba anônima para testar.</li>
+  <li>Mande o link para o Claude fechar o <code>links.txt</code> e o ZIP <code>CEA_AW_MANOELNETO.zip</code>.</li>
+</ul>
+
+</body>
+</html>
