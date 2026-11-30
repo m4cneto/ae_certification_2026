@@ -12,10 +12,10 @@ ae-project-certification/
   dbt/            projeto dbt: 25 modelos, 94 testes, 1 seed
   scripts/        carga dos dados crus para o DuckDB
   analise/        notebook de EDA (entregavel 1)
-  modelagem/      modelo conceitual em draw.io (entregavel 2)
-  bi/             dashboard .pbix, tema, medidas DAX e mockup (entregaveis 4 e 5)
-  docs/           regras de negocio, KPIs e roteiro da apresentacao (entregaveis 6 e 7)
-  entrega/        roteiro do video, links e checklist final (entregavel 8)
+  modelagem/      modelo conceitual em PDF (entregavel 2)
+  bi/             dashboard .pbix e mockup (entregaveis 4 e 5)
+  docs/           regras de negocio, KPIs e apresentacao em PDF (entregaveis 6 e 7)
+  entrega/        links do repositorio e do video (entregavel 8)
 ```
 
 ## Como rodar
