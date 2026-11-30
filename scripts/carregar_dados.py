@@ -15,9 +15,11 @@ import sys
 import pathlib
 import duckdb
 
+# Destino: arquivo DuckDB (o data warehouse do projeto) e schema dos dados crus
 DB = pathlib.Path(__file__).resolve().parents[1] / "adventureworks.duckdb"
 SCHEMA = "adventure_works"
 
+# As 14 tabelas de origem que o projeto usa (das 68 do AdventureWorks)
 TABELAS = [
     "salesorderheader", "salesorderdetail", "customer", "store", "creditcard",
     "salesreason", "salesorderheadersalesreason", "person", "address",
@@ -26,6 +28,7 @@ TABELAS = [
 ]
 
 
+# Alternativa: copia as 14 tabelas de um banco PostgreSQL para o DuckDB (nao usada aqui)
 def de_postgres(con, dsn):
     con.execute("INSTALL postgres; LOAD postgres;")
     con.execute(f"ATTACH '{dsn}' AS pg (TYPE postgres, READ_ONLY);")
@@ -44,6 +47,7 @@ def de_postgres(con, dsn):
         print(f"  ok {tabela}")
 
 
+# Usada no projeto: le os CSVs do repositorio da Indicium e grava cada tabela no DuckDB
 def de_csv(con, pasta):
     for arquivo in sorted(pathlib.Path(pasta).glob("*.csv")):
         # o repositorio da Indicium nomeia como schema_tabela (ex: sales_salesorderheader)
@@ -57,6 +61,7 @@ def de_csv(con, pasta):
         print(f"  ok {tabela}")
 
 
+# Abre o DuckDB, escolhe a origem (csv ou postgres) e mostra quantas tabelas foram carregadas
 def main():
     if len(sys.argv) != 3 or sys.argv[1] not in ("postgres", "csv"):
         print(__doc__)
