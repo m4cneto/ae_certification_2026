@@ -51,7 +51,7 @@ Tratamento adotado:
   por motivo. Somas feitas atraves da bridge precisam estar conscientes de que a
   receita de um pedido com dois motivos aparece sob os dois.
 - **`is_promotion`**: flag booleana no fato, verdadeira quando o pedido tem o
-  motivo "Promotion". Responde a pergunta f sem nenhum risco de duplicacao.
+  motivo "On Promotion". Responde a pergunta f sem nenhum risco de duplicacao.
 
 ## 6. Geografia da venda
 

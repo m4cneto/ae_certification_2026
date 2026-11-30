@@ -20,7 +20,7 @@ A audiencia e a Diretoria Comercial, que hoje nao ve valor no projeto de dados.
 
 A Diretora Comercial defende investir em acoes promocionais em vez de dados. Esse
 cruzamento responde a pergunta que ninguem fez ainda: os pedidos marcados com o
-motivo "Promotion" trazem receita incremental ou apenas transferem margem?
+motivo "On Promotion" trazem receita incremental ou apenas transferem margem?
 
 Se a taxa de desconto nos pedidos promocionais for alta e o ticket medio nao subir
 proporcionalmente, a promocao esta canibalizando venda que aconteceria de qualquer
