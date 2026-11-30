@@ -28,15 +28,12 @@ pip install dbt-core dbt-duckdb duckdb pandas matplotlib jupyter
 
 ### 2. Carregar os dados crus
 
-O processo de EL (repositorio da Indicium) deixa os dados em algum lugar. O script
-traz de la para o arquivo DuckDB, sempre no schema `adventure_works`.
+Os dados vem em CSV do repositorio da Indicium
+(`https://bitbucket.org/indiciumtech/databricks-datasources.git`, pasta `fea/adventure_works`).
+O script carrega as 14 tabelas usadas para o arquivo DuckDB, no schema `adventure_works`.
 
 ```bash
-# vindo de um Postgres
-python scripts/carregar_dados.py postgres "postgresql://usuario:senha@host:5432/banco"
-
-# ou de uma pasta de CSVs
-python scripts/carregar_dados.py csv "C:/caminho/databricks-datasources/fea/adventure_works"
+python scripts/carregar_dados.py "C:/caminho/databricks-datasources/fea/adventure_works"
 ```
 
 ### 3. Rodar o dbt
